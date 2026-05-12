@@ -1,0 +1,84 @@
+<h2 class="page-title">Constituencies</h2>
+
+<div class="filters">
+  <mat-form-field appearance="outline">
+    <mat-label>Search</mat-label>
+    <input matInput [formControl]="search" placeholder="e.g. Mumbai">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>State</mat-label>
+    <mat-select [formControl]="stateCtrl">
+      <mat-option value="">All states</mat-option>
+      @for (s of states; track s.id) {
+        <mat-option [value]="s.name">{{ s.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Party</mat-label>
+    <mat-select [formControl]="partyCtrl">
+      <mat-option value="">All parties</mat-option>
+      @for (p of parties; track p.id) {
+        <mat-option [value]="p.abbr">{{ p.abbr }} — {{ p.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
+
+@if (loading) {
+  @for (_ of [1,2,3,4,5]; track $index) {
+    <div class="skeleton" style="height:48px;margin-bottom:4px"></div>
+  }
+}
+
+@if (!loading) {
+  @if (rows.length === 0) {
+    <div class="empty-state"><mat-icon>location_off</mat-icon><p>No constituencies match your filters</p></div>
+  } @else {
+    <mat-card>
+      <mat-card-content>
+        <table mat-table [dataSource]="rows" class="full-width">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Constituency</th>
+            <td mat-cell *matCellDef="let row">
+              <a [routerLink]="['/constituency', row.id]" class="con-link">{{ row.name }}</a>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="state">
+            <th mat-header-cell *matHeaderCellDef>State</th>
+            <td mat-cell *matCellDef="let row">{{ row.state }}</td>
+          </ng-container>
+          <ng-container matColumnDef="winner">
+            <th mat-header-cell *matHeaderCellDef>Winner</th>
+            <td mat-cell *matCellDef="let row">
+              <app-party-chip [abbr]="row.winnerParty" [color]="row.partyColor" />
+              &nbsp;{{ row.winnerName }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="totalVotes">
+            <th mat-header-cell *matHeaderCellDef>Total Votes</th>
+            <td mat-cell *matCellDef="let row">{{ fmt(row.totalVotes) }}</td>
+          </ng-container>
+          <ng-container matColumnDef="margin">
+            <th mat-header-cell *matHeaderCellDef>Margin</th>
+            <td mat-cell *matCellDef="let row">{{ fmt(row.margin) }}</td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="columns"></tr>
+          <tr mat-row *matRowDef="let row; columns: columns;" class="clickable"
+              [routerLink]="['/constituency', row.id]"></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-paginator
+      [length]="totalElements"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPage($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+  }
+}

@@ -1,0 +1,66 @@
+<h2 class="page-title">Closest Contests</h2>
+
+@if (loading) {
+  @for (_ of [1,2,3,4,5]; track $index) {
+    <div class="skeleton" style="height:48px;margin-bottom:4px"></div>
+  }
+}
+
+@if (!loading) {
+  @if (contests.length === 0) {
+    <div class="empty-state"><mat-icon>leaderboard</mat-icon><p>No contest data available</p></div>
+  } @else {
+    <mat-card>
+      <mat-card-content>
+        <table mat-table [dataSource]="contests" class="full-width">
+
+          <ng-container matColumnDef="rank">
+            <th mat-header-cell *matHeaderCellDef>#</th>
+            <td mat-cell *matCellDef="let row; let i = index">{{ i + 1 }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="constituency">
+            <th mat-header-cell *matHeaderCellDef>Constituency</th>
+            <td mat-cell *matCellDef="let row">
+              <a [routerLink]="['/constituency', row.constituencyId]" class="con-link">{{ row.constituencyName }}</a>
+              <span class="state-tag">{{ row.state }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="winner">
+            <th mat-header-cell *matHeaderCellDef>Winner</th>
+            <td mat-cell *matCellDef="let row">
+              <app-party-chip [abbr]="row.winnerParty" [color]="row.winnerColor" />
+              &nbsp;{{ row.winnerName }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="runnerUp">
+            <th mat-header-cell *matHeaderCellDef>Runner-up</th>
+            <td mat-cell *matCellDef="let row">
+              <app-party-chip [abbr]="row.runnerUpParty" [color]="row.runnerUpColor" />
+              &nbsp;{{ row.runnerUpName }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="margin">
+            <th mat-header-cell *matHeaderCellDef>
+              <span matTooltip="Margin = winner votes − runner-up votes">Margin ⓘ</span>
+            </th>
+            <td mat-cell *matCellDef="let row">{{ fmt(row.margin) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="marginPct">
+            <th mat-header-cell *matHeaderCellDef>Margin %</th>
+            <td mat-cell *matCellDef="let row">
+              <span [class.tight]="row.marginPct < 1">{{ row.marginPct }}%</span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="columns"></tr>
+          <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+  }
+}

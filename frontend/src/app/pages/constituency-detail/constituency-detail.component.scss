@@ -1,0 +1,26 @@
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sub { color: #666; margin: 4px 0 0; font-size: 0.9rem; }
+
+.turnout-badge {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.chart-card { margin-bottom: 20px; }
+.chart-skeleton { height: 280px; margin-bottom: 20px; }
+.full-width { width: 100%; }
+
+.win-icon { font-size: 18px; width: 18px; height: 18px; color: #f9a825; vertical-align: middle; margin-right: 4px; }
+.winner-row { font-weight: 600; background: #fffde7; }

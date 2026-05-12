@@ -1,0 +1,19 @@
+.upload-card { max-width: 680px; margin-bottom: 24px; }
+
+.hint { font-size: 0.8rem; color: #757575; font-family: monospace; margin-bottom: 20px; }
+
+.form-row { margin-bottom: 12px; mat-form-field { width: 140px; } }
+
+.file-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.error-box {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 16px; padding: 12px; border-radius: 4px;
+  background: #ffebee; color: #c62828;
+  mat-icon { font-size: 18px; }
+}
+
+.result-card { max-width: 480px; }
+.success-icon { color: #2e7d32; }
+.result-list { line-height: 2; }
+.warn { color: #e65100; }

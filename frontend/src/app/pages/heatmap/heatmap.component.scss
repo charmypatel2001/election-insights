@@ -1,0 +1,129 @@
+.controls-card {
+  margin-bottom: 16px;
+  mat-card-content { padding: 16px !important; }
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+// Win-margin gradient scale bar
+.margin-scale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+
+.scale-bar {
+  flex: 1;
+  max-width: 220px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(to right, rgba(74,127,165,0.18), rgba(74,127,165,1));
+}
+
+.scale-label { white-space: nowrap; }
+
+// Loading / error states
+.map-loading,
+.map-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 80px 24px;
+  color: var(--text-2);
+  text-align: center;
+
+  mat-icon {
+    font-size: 56px;
+    width: 56px;
+    height: 56px;
+    opacity: 0.4;
+  }
+  p { margin: 0; font-size: 1rem; }
+}
+
+// D3 map container
+.map-wrap {
+  position: relative;
+  width: 100%;
+  background: #f0f5f9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 480px;
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+}
+
+// D3 tooltip
+::ng-deep .map-tip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(30, 45, 61, 0.94);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 10;
+  max-width: 220px;
+
+  .tip-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+}
+
+.map-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-2);
+  margin-top: 10px;
+  opacity: 0.8;
+
+  mat-icon { font-size: 15px; width: 15px; height: 15px; }
+}

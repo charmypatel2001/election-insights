@@ -1,0 +1,58 @@
+<h2 class="page-title">Admin — Upload Results</h2>
+
+<mat-card class="upload-card">
+  <mat-card-header><mat-card-title>Upload CSV</mat-card-title></mat-card-header>
+  <mat-card-content>
+    <p class="hint">Required columns: state, constituency, candidate, party, party_abbr, party_color, votes, total_electors, votes_polled</p>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Election ID</mat-label>
+        <input matInput type="number" [formControl]="electionId">
+      </mat-form-field>
+    </div>
+
+    <div class="file-row">
+      <input type="file" accept=".csv" (change)="onFileSelect($event)" #fileInput hidden>
+      <button mat-stroked-button (click)="fileInput.click()">
+        <mat-icon>attach_file</mat-icon>
+        {{ selectedFile ? selectedFile.name : 'Choose CSV file' }}
+      </button>
+      <button mat-raised-button color="primary" [disabled]="!selectedFile || uploading" (click)="upload()">
+        <mat-icon>upload</mat-icon> Upload
+      </button>
+    </div>
+
+    @if (uploading) {
+      <mat-progress-bar mode="indeterminate" style="margin-top:16px"></mat-progress-bar>
+    }
+
+    @if (error) {
+      <div class="error-box"><mat-icon>error</mat-icon> {{ error }}</div>
+    }
+  </mat-card-content>
+</mat-card>
+
+@if (result) {
+  <mat-card class="result-card success">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="success-icon">check_circle</mat-icon>
+      <mat-card-title>Upload Successful</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ul class="result-list">
+        <li>Rows processed: <strong>{{ result.rowsProcessed }}</strong></li>
+        <li>Candidates created: <strong>{{ result.candidatesCreated }}</strong></li>
+        <li>Constituencies created: <strong>{{ result.constituenciesCreated }}</strong></li>
+        <li>Parties created: <strong>{{ result.partiesCreated }}</strong></li>
+        <li>States created: <strong>{{ result.statesCreated }}</strong></li>
+      </ul>
+      @if (result.errors.length > 0) {
+        <p class="warn">{{ result.errors.length }} row(s) had errors.</p>
+      }
+      <a mat-button color="primary" routerLink="/dashboard">
+        <mat-icon>refresh</mat-icon> Refresh dashboards
+      </a>
+    </mat-card-content>
+  </mat-card>
+}

@@ -1,0 +1,79 @@
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+
+  @media (max-width: 768px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 480px) { grid-template-columns: 1fr; }
+}
+
+.stat-card {
+  mat-card-content { padding: 16px !important; }
+}
+
+.stat-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.leader-value { font-size: 1rem; gap: 8px; }
+.leader-seats { font-size: 0.9rem; font-weight: 600; color: var(--text-2); }
+.turnout-value .unit { font-size: 1rem; font-weight: 400; color: var(--text-2); margin-left: 2px; }
+
+.skeleton-card { min-height: 82px; padding: 16px; }
+.chart-skeleton { height: 340px; margin-bottom: 24px; }
+
+.podium-card {
+  margin-bottom: 24px;
+
+  mat-card-content { padding: 16px 16px 8px !important; }
+}
+
+.chart-card { margin-bottom: 24px; }
+
+.table-card .party-name { font-size: 0.85rem; color: var(--text-2); }
+.full-width { width: 100%; }

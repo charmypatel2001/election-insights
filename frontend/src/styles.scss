@@ -1,1 +1,139 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Steel blue (#4A7FA5) as primary, gold (#C4A84F) as accent
+$primary: mat.define-palette(mat.$blue-grey-palette, 800, 600, 400);
+$accent:  mat.define-palette(mat.$amber-palette, 600, 400, 800);
+$theme:   mat.define-light-theme((
+  color: (primary: $primary, accent: $accent),
+  typography: mat.define-typography-config(
+    $font-family: 'Roboto, "Helvetica Neue", sans-serif'
+  ),
+  density: 0
+));
+
+@include mat.all-component-themes($theme);
+
+// ─── Design tokens ───────────────────────────────────────────────────────────
+:root {
+  // Palette from spec
+  --navy-dark:   #1E2D3D;   // darkest — header, dark surfaces
+  --navy:        #253648;   // slightly lighter navy
+  --steel:       #4A7FA5;   // steel blue — primary accent
+  --steel-light: #d0e4f0;   // tint for hover/backgrounds
+  --gold:        #C4A84F;   // warm gold — highlight
+  --gold-light:  #f7f0d8;   // gold tint
+
+  // Background & surface
+  --bg:          #E8EDF2;   // light blue-gray from palette
+  --surface:     #ffffff;
+
+  // Text
+  --text-1:      #1E2D3D;   // dark navy for headings
+  --text-2:      #5a6e82;   // muted steel for subtext
+
+  // Borders & shadows
+  --border:      rgba(74, 127, 165, 0.14);
+  --shadow-sm:   0 2px 8px  rgba(30, 45, 61, 0.08);
+  --shadow-md:   0 4px 20px rgba(30, 45, 61, 0.12);
+  --shadow-lg:   0 8px 32px rgba(30, 45, 61, 0.18);
+  --radius:      12px;
+}
+
+// ─── Reset ───────────────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+}
+
+// ─── Cards ───────────────────────────────────────────────────────────────────
+mat-card {
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  transition: box-shadow 0.2s;
+
+  &:hover { box-shadow: var(--shadow-md) !important; }
+}
+
+mat-card-header .mat-mdc-card-title {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: var(--navy-dark) !important;
+  letter-spacing: 0.2px;
+}
+
+// ─── Page title ──────────────────────────────────────────────────────────────
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 24px;
+  color: var(--navy-dark);
+  letter-spacing: -0.4px;
+  position: relative;
+  padding-bottom: 12px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 36px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), #d4b86a);
+    border-radius: 2px;
+  }
+}
+
+// ─── Skeleton ────────────────────────────────────────────────────────────────
+.skeleton {
+  background: linear-gradient(90deg, #d8e2ea 25%, #eaf0f5 50%, #d8e2ea 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ─── Empty state ─────────────────────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  color: var(--text-2);
+  gap: 12px;
+
+  mat-icon { font-size: 52px; width: 52px; height: 52px; opacity: 0.4; }
+  p { margin: 0; font-size: 1rem; font-weight: 500; }
+}
+
+// ─── Snackbar ────────────────────────────────────────────────────────────────
+.error-snack .mdc-snackbar__surface { background: #c62828 !important; color: #fff !important; }
+
+// ─── Table ───────────────────────────────────────────────────────────────────
+.mat-mdc-header-row { background: #edf3f8 !important; }
+.mat-mdc-header-cell {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-2) !important;
+}
+.mat-mdc-row:hover { background: #f0f6fb !important; }
+
+// ─── Button toggles ──────────────────────────────────────────────────────────
+.mat-button-toggle-checked {
+  background: var(--steel) !important;
+  color: #fff !important;
+}

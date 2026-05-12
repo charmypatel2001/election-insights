@@ -75,6 +75,15 @@ public class ElectionController {
         }
     }
 
+    @GetMapping("/elections/{id}/heatmap")
+    public ResponseEntity<List<HeatmapItemDto>> getHeatmap(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(queryService.getHeatmap(id));
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
     @GetMapping("/states")
     public List<StateDto> listStates() {
         return queryService.listStates();

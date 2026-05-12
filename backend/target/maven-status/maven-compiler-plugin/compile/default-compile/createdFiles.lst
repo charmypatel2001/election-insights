@@ -1,4 +1,5 @@
 com/election/insights/repository/AppUserRepository.class
+com/election/insights/dto/IngestResultDto.class
 com/election/insights/dto/CloseContestDto.class
 com/election/insights/dto/TurnoutDto$TurnoutDtoBuilder.class
 com/election/insights/dto/ElectionSummaryDto.class
@@ -12,6 +13,7 @@ com/election/insights/model/entity/Constituency.class
 com/election/insights/model/entity/ConstituencyStatus.class
 com/election/insights/service/ElectionQueryService.class
 com/election/insights/dto/ElectionDto$ElectionDtoBuilder.class
+com/election/insights/dto/IngestResultDto$IngestError.class
 com/election/insights/dto/CloseContestDto$CloseContestDtoBuilder.class
 com/election/insights/ingest/DataSeeder.class
 com/election/insights/model/response/ApiResponse$ApiResponseBuilder.class
@@ -19,6 +21,7 @@ com/election/insights/model/entity/Candidate$CandidateBuilder.class
 com/election/insights/repository/StateRepository.class
 com/election/insights/ElectionInsightsApplication.class
 com/election/insights/dto/PartyTallyDto$PartyTallyDtoBuilder.class
+com/election/insights/dto/HeatmapItemDto$HeatmapItemDtoBuilder.class
 com/election/insights/dto/LeadingPartyDto$LeadingPartyDtoBuilder.class
 com/election/insights/dto/ConstituencyListItemDto$ConstituencyListItemDtoBuilder.class
 com/election/insights/controller/ElectionController.class
@@ -34,6 +37,7 @@ com/election/insights/dto/ElectionSummaryDto$ElectionSummaryDtoBuilder.class
 com/election/insights/model/entity/Turnout.class
 com/election/insights/model/entity/Party.class
 com/election/insights/dto/TurnoutDto.class
+com/election/insights/service/ResultsIngestService.class
 com/election/insights/model/entity/Constituency$ConstituencyBuilder.class
 com/election/insights/dto/StateDto.class
 com/election/insights/repository/PartyRepository.class
@@ -42,10 +46,13 @@ com/election/insights/dto/ConstituencyListItemDto.class
 com/election/insights/dto/StateDto$StateDtoBuilder.class
 com/election/insights/repository/ElectionRepository.class
 com/election/insights/controller/AdminController.class
+com/election/insights/dto/IngestResultDto$IngestResultDtoBuilder.class
 com/election/insights/dto/PartyDto.class
 com/election/insights/controller/ConstituencyController.class
+com/election/insights/dto/IngestResultDto$IngestError$IngestErrorBuilder.class
 com/election/insights/model/entity/AppUser$AppUserBuilder.class
 com/election/insights/config/RedisConfig.class
+com/election/insights/dto/HeatmapItemDto.class
 com/election/insights/repository/ConstituencyRepository.class
 com/election/insights/model/entity/UserRole.class
 com/election/insights/model/entity/State.class

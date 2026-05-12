@@ -1,0 +1,66 @@
+<h2 class="page-title">Constituency Heatmap</h2>
+
+<!-- Controls -->
+@if (!loading && !geoError) {
+  <mat-card class="controls-card">
+    <mat-card-content>
+      <div class="controls-row">
+        <mat-button-toggle-group [(ngModel)]="mode" (change)="redraw()" aria-label="View mode">
+          <mat-button-toggle value="party">
+            <mat-icon>palette</mat-icon>&nbsp;Party Wins
+          </mat-button-toggle>
+          <mat-button-toggle value="margin">
+            <mat-icon>show_chart</mat-icon>&nbsp;Win Margin
+          </mat-button-toggle>
+        </mat-button-toggle-group>
+
+        <div class="legend">
+          @for (l of legend; track l.abbr) {
+            <span class="legend-item">
+              <span class="legend-dot" [style.background]="l.color"></span>{{ l.abbr }}
+            </span>
+          }
+          <span class="legend-item">
+            <span class="legend-dot" style="background:#d4dce5"></span>No data
+          </span>
+        </div>
+      </div>
+
+      @if (mode === 'margin') {
+        <div class="margin-scale">
+          <span class="scale-label">Narrow win</span>
+          <div class="scale-bar"></div>
+          <span class="scale-label">Landslide</span>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+}
+
+<!-- Loading -->
+@if (loading) {
+  <div class="map-loading">
+    <mat-spinner diameter="52"></mat-spinner>
+    <p>Loading India constituency map…</p>
+  </div>
+}
+
+<!-- GeoJSON error -->
+@if (geoError) {
+  <div class="map-error">
+    <mat-icon>cloud_off</mat-icon>
+    <p>Could not load map data. Check your internet connection and refresh.</p>
+  </div>
+}
+
+<!-- Map container — D3 appends SVG here -->
+<div class="map-wrap" #mapContainer>
+  <div class="map-tip"></div>
+</div>
+
+@if (!loading && !geoError) {
+  <p class="map-hint">
+    <mat-icon>info_outline</mat-icon>
+    Coloured constituencies have data &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Drag to pan &nbsp;·&nbsp; Click to open detail
+  </p>
+}

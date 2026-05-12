@@ -289,6 +289,42 @@ public class ElectionQueryService {
                 .toList();
     }
 
+    // ---- heatmap ----
+
+    @Cacheable(value = "heatmapData", key = "#electionId")
+    public List<HeatmapItemDto> getHeatmap(Long electionId) {
+        requireElection(electionId);
+
+        List<Candidate> all = candidateRepo.findByElectionId(electionId);
+        Map<Long, List<Candidate>> byConstituency = all.stream()
+                .collect(Collectors.groupingBy(c -> c.getConstituency().getId()));
+
+        return all.stream()
+                .filter(Candidate::isWinner)
+                .map(w -> {
+                    List<Candidate> group = byConstituency
+                            .getOrDefault(w.getConstituency().getId(), List.of())
+                            .stream()
+                            .sorted(Comparator.comparingLong(Candidate::getVoteCount).reversed())
+                            .toList();
+                    long total  = group.stream().mapToLong(Candidate::getVoteCount).sum();
+                    long margin = group.size() >= 2
+                            ? group.get(0).getVoteCount() - group.get(1).getVoteCount() : 0;
+                    double pct  = total > 0 ? Math.round(margin * 10000.0 / total) / 100.0 : 0.0;
+                    return HeatmapItemDto.builder()
+                            .constituencyId(w.getConstituency().getId())
+                            .constituencyName(w.getConstituency().getName())
+                            .state(w.getConstituency().getState().getName())
+                            .winnerParty(w.getParty().getAbbreviation())
+                            .winnerColor(w.getParty().getColorHex())
+                            .marginPct(pct)
+                            .build();
+                })
+                .sorted(Comparator.comparing(HeatmapItemDto::state)
+                        .thenComparing(HeatmapItemDto::constituencyName))
+                .toList();
+    }
+
     // ---- helper ----
 
     private Election requireElection(Long id) {
