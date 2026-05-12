@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: election-insights
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/election_insights?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: election
+    password: election123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 5000ms
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 30000
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+
+jwt:
+  secret: "election-insights-super-secret-key-2024-must-be-at-least-256-bits-long"
+  expiration: 86400000
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.election.insights: DEBUG
+    org.springframework.security: INFO

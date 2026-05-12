@@ -1,0 +1,201 @@
+state,constituency,candidate,party,party_abbr,party_color,votes,total_electors,votes_polled
+Maharashtra,Mumbai North,Rajesh Sharma,Bharatiya Janata Party,BJP,#FF9933,320000,1200000,780000
+Maharashtra,Mumbai North,Priya Verma,Indian National Congress,INC,#19AAED,240000,1200000,780000
+Maharashtra,Mumbai North,Amit Pawar,Nationalist Congress Party,NCP,#4B0082,140000,1200000,780000
+Maharashtra,Mumbai North,Suresh Thackeray,Maharashtra Navnirman Sena,MNS,#FF6600,80000,1200000,780000
+Maharashtra,Mumbai South,Narendra Deshpande,Bharatiya Janata Party,BJP,#FF9933,290000,1100000,720000
+Maharashtra,Mumbai South,Sunita Kulkarni,Indian National Congress,INC,#19AAED,255000,1100000,720000
+Maharashtra,Mumbai South,Vijay Patil,Aam Aadmi Party,AAP,#0066CC,120000,1100000,720000
+Maharashtra,Mumbai South,Ravi Joshi,Independent,IND,#808080,55000,1100000,720000
+Maharashtra,Pune,Arun Gadgil,Bharatiya Janata Party,BJP,#FF9933,380000,1400000,920000
+Maharashtra,Pune,Meena Pawar,Indian National Congress,INC,#19AAED,310000,1400000,920000
+Maharashtra,Pune,Sanjay Patil,Nationalist Congress Party,NCP,#4B0082,160000,1400000,920000
+Maharashtra,Pune,Dinesh More,Maharashtra Navnirman Sena,MNS,#FF6600,70000,1400000,920000
+Maharashtra,Nashik,Suresh Bhor,Bharatiya Janata Party,BJP,#FF9933,260000,1000000,650000
+Maharashtra,Nashik,Kavita Tambe,Indian National Congress,INC,#19AAED,220000,1000000,650000
+Maharashtra,Nashik,Manoj Nikam,Nationalist Congress Party,NCP,#4B0082,110000,1000000,650000
+Maharashtra,Nashik,Rohit Ghule,Independent,IND,#808080,60000,1000000,650000
+Maharashtra,Nagpur,Vikram Funde,Bharatiya Janata Party,BJP,#FF9933,310000,1150000,750000
+Maharashtra,Nagpur,Rekha Nagpure,Indian National Congress,INC,#19AAED,260000,1150000,750000
+Maharashtra,Nagpur,Pradeep Vaidya,Nationalist Congress Party,NCP,#4B0082,130000,1150000,750000
+Maharashtra,Nagpur,Girish Meshram,Maharashtra Navnirman Sena,MNS,#FF6600,50000,1150000,750000
+Uttar Pradesh,Lucknow,Rajnath Mishra,Bharatiya Janata Party,BJP,#FF9933,360000,1300000,850000
+Uttar Pradesh,Lucknow,Akhilesh Verma,Samajwadi Party,SP,#FF0000,280000,1300000,850000
+Uttar Pradesh,Lucknow,Phoolmati Devi,Bahujan Samaj Party,BSP,#1B4B7B,150000,1300000,850000
+Uttar Pradesh,Lucknow,Sonia Shukla,Indian National Congress,INC,#19AAED,60000,1300000,850000
+Uttar Pradesh,Varanasi,Narendra Rai,Bharatiya Janata Party,BJP,#FF9933,370000,1250000,820000
+Uttar Pradesh,Varanasi,Ramesh Yadav,Samajwadi Party,SP,#FF0000,260000,1250000,820000
+Uttar Pradesh,Varanasi,Phoolwati Devi,Bahujan Samaj Party,BSP,#1B4B7B,140000,1250000,820000
+Uttar Pradesh,Varanasi,Suresh Tripathi,Indian National Congress,INC,#19AAED,50000,1250000,820000
+Uttar Pradesh,Agra,Manoj Sharma,Bharatiya Janata Party,BJP,#FF9933,290000,1050000,690000
+Uttar Pradesh,Agra,Pradeep Yadav,Samajwadi Party,SP,#FF0000,230000,1050000,690000
+Uttar Pradesh,Agra,Sudha Devi,Bahujan Samaj Party,BSP,#1B4B7B,120000,1050000,690000
+Uttar Pradesh,Agra,Ashok Gupta,Indian National Congress,INC,#19AAED,50000,1050000,690000
+Uttar Pradesh,Kanpur,Santosh Singh,Bharatiya Janata Party,BJP,#FF9933,330000,1200000,780000
+Uttar Pradesh,Kanpur,Vivek Yadav,Samajwadi Party,SP,#FF0000,270000,1200000,780000
+Uttar Pradesh,Kanpur,Kamla Devi,Bahujan Samaj Party,BSP,#1B4B7B,130000,1200000,780000
+Uttar Pradesh,Kanpur,Ravi Srivastava,Indian National Congress,INC,#19AAED,50000,1200000,780000
+Uttar Pradesh,Allahabad,Dhruv Yadav,Samajwadi Party,SP,#FF0000,300000,1150000,750000
+Uttar Pradesh,Allahabad,Hemant Tiwari,Bharatiya Janata Party,BJP,#FF9933,280000,1150000,750000
+Uttar Pradesh,Allahabad,Kiran Devi,Bahujan Samaj Party,BSP,#1B4B7B,120000,1150000,750000
+Uttar Pradesh,Allahabad,Satish Pandey,Indian National Congress,INC,#19AAED,50000,1150000,750000
+West Bengal,Kolkata North,Sudip Banerjee,All India Trinamool Congress,TMC,#00C000,340000,1100000,780000
+West Bengal,Kolkata North,Tapas Roy,Bharatiya Janata Party,BJP,#FF9933,280000,1100000,780000
+West Bengal,Kolkata North,Mala Sen,Indian National Congress,INC,#19AAED,110000,1100000,780000
+West Bengal,Kolkata North,Sujan Chakraborty,Communist Party of India Marxist,CPM,#8B8000,50000,1100000,780000
+West Bengal,Kolkata South,Mala Ghosh,All India Trinamool Congress,TMC,#00C000,330000,1050000,760000
+West Bengal,Kolkata South,Subrata Das,Bharatiya Janata Party,BJP,#FF9933,270000,1050000,760000
+West Bengal,Kolkata South,Rita Bose,Indian National Congress,INC,#19AAED,110000,1050000,760000
+West Bengal,Kolkata South,Bikash Roy,Communist Party of India Marxist,CPM,#8B8000,50000,1050000,760000
+West Bengal,Howrah,Prasun Chatterjee,All India Trinamool Congress,TMC,#00C000,370000,1200000,850000
+West Bengal,Howrah,Sayan Mukherjee,Bharatiya Janata Party,BJP,#FF9933,300000,1200000,850000
+West Bengal,Howrah,Ananya Ghosh,Indian National Congress,INC,#19AAED,130000,1200000,850000
+West Bengal,Howrah,Deepak Sarkar,Communist Party of India Marxist,CPM,#8B8000,50000,1200000,850000
+West Bengal,Jadavpur,Sayani Ghosh,All India Trinamool Congress,TMC,#00C000,400000,1300000,910000
+West Bengal,Jadavpur,Anupam Hazra,Bharatiya Janata Party,BJP,#FF9933,320000,1300000,910000
+West Bengal,Jadavpur,Kabir Das,Indian National Congress,INC,#19AAED,140000,1300000,910000
+West Bengal,Jadavpur,Tanmay Bose,Communist Party of India Marxist,CPM,#8B8000,50000,1300000,910000
+West Bengal,Asansol,Shatrughan Das,All India Trinamool Congress,TMC,#00C000,310000,1100000,750000
+West Bengal,Asansol,Babul Supriyo,Bharatiya Janata Party,BJP,#FF9933,280000,1100000,750000
+West Bengal,Asansol,Rina Biswas,Indian National Congress,INC,#19AAED,120000,1100000,750000
+West Bengal,Asansol,Santanu Sen,Communist Party of India Marxist,CPM,#8B8000,40000,1100000,750000
+Tamil Nadu,Chennai North,Kalanidhi Sivam,Dravida Munnetra Kazhagam,DMK,#CC0000,320000,1150000,740000
+Tamil Nadu,Chennai North,Jayashree Subramaniam,All India Anna Dravida Munnetra Kazhagam,AIADMK,#FFA500,260000,1150000,740000
+Tamil Nadu,Chennai North,Rajendran Natarajan,Bharatiya Janata Party,BJP,#FF9933,110000,1150000,740000
+Tamil Nadu,Chennai North,Selva Pandi,Indian National Congress,INC,#19AAED,50000,1150000,740000
+Tamil Nadu,Chennai South,Mani Govindan,All India Anna Dravida Munnetra Kazhagam,AIADMK,#FFA500,340000,1200000,770000
+Tamil Nadu,Chennai South,Thamaraiselvan Murugaiah,Dravida Munnetra Kazhagam,DMK,#CC0000,280000,1200000,770000
+Tamil Nadu,Chennai South,Selvam Krishnan,Bharatiya Janata Party,BJP,#FF9933,100000,1200000,770000
+Tamil Nadu,Chennai South,Kavitha Rajan,Indian National Congress,INC,#19AAED,50000,1200000,770000
+Tamil Nadu,Coimbatore,Senthilnathan Pillai,Dravida Munnetra Kazhagam,DMK,#CC0000,370000,1300000,860000
+Tamil Nadu,Coimbatore,Vanathi Selvam,All India Anna Dravida Munnetra Kazhagam,AIADMK,#FFA500,300000,1300000,860000
+Tamil Nadu,Coimbatore,Ramakrishnan Bala,Bharatiya Janata Party,BJP,#FF9933,140000,1300000,860000
+Tamil Nadu,Coimbatore,Geetha Rajasekar,Indian National Congress,INC,#19AAED,50000,1300000,860000
+Tamil Nadu,Madurai,Venkatesh Muthuswamy,Dravida Munnetra Kazhagam,DMK,#CC0000,300000,1050000,700000
+Tamil Nadu,Madurai,Jayaprakash Murugan,All India Anna Dravida Munnetra Kazhagam,AIADMK,#FFA500,260000,1050000,700000
+Tamil Nadu,Madurai,Subramaniam Raj,Bharatiya Janata Party,BJP,#FF9933,100000,1050000,700000
+Tamil Nadu,Madurai,Kavitha Sundaram,Indian National Congress,INC,#19AAED,40000,1050000,700000
+Tamil Nadu,Salem,Elangovan Natarajan,All India Anna Dravida Munnetra Kazhagam,AIADMK,#FFA500,280000,980000,640000
+Tamil Nadu,Salem,Thangaraj Palanisamy,Dravida Munnetra Kazhagam,DMK,#CC0000,240000,980000,640000
+Tamil Nadu,Salem,Periasamy Shankar,Bharatiya Janata Party,BJP,#FF9933,90000,980000,640000
+Tamil Nadu,Salem,Meenakshi Kumari,Indian National Congress,INC,#19AAED,30000,980000,640000
+Rajasthan,Jaipur,Ramchandra Bohra,Bharatiya Janata Party,BJP,#FF9933,350000,1250000,810000
+Rajasthan,Jaipur,Jyoti Khanna,Indian National Congress,INC,#19AAED,300000,1250000,810000
+Rajasthan,Jaipur,Sohan Lal Sharma,Aam Aadmi Party,AAP,#0066CC,120000,1250000,810000
+Rajasthan,Jaipur,Dinesh Gurjar,Independent,IND,#808080,40000,1250000,810000
+Rajasthan,Jodhpur,Gajendra Shekhawat,Bharatiya Janata Party,BJP,#FF9933,310000,1100000,720000
+Rajasthan,Jodhpur,Vaibhav Gehlot,Indian National Congress,INC,#19AAED,280000,1100000,720000
+Rajasthan,Jodhpur,Ratan Devasi,Aam Aadmi Party,AAP,#0066CC,90000,1100000,720000
+Rajasthan,Jodhpur,Mangilal Bishnoi,Independent,IND,#808080,40000,1100000,720000
+Rajasthan,Kota,Om Birla,Bharatiya Janata Party,BJP,#FF9933,290000,1050000,680000
+Rajasthan,Kota,Prahlad Gunjal,Indian National Congress,INC,#19AAED,260000,1050000,680000
+Rajasthan,Kota,Suresh Gupta,Aam Aadmi Party,AAP,#0066CC,90000,1050000,680000
+Rajasthan,Kota,Ramkishan Meena,Independent,IND,#808080,40000,1050000,680000
+Rajasthan,Ajmer,Bhagirath Choudhary,Bharatiya Janata Party,BJP,#FF9933,280000,1000000,650000
+Rajasthan,Ajmer,Ramswaroop Lamba,Indian National Congress,INC,#19AAED,250000,1000000,650000
+Rajasthan,Ajmer,Ashok Chandna,Aam Aadmi Party,AAP,#0066CC,80000,1000000,650000
+Rajasthan,Ajmer,Vinod Tanwar,Independent,IND,#808080,40000,1000000,650000
+Rajasthan,Bikaner,Nirmala Jain,Indian National Congress,INC,#19AAED,270000,950000,620000
+Rajasthan,Bikaner,Arjun Ram Meghwal,Bharatiya Janata Party,BJP,#FF9933,240000,950000,620000
+Rajasthan,Bikaner,Rajendra Rathore,Aam Aadmi Party,AAP,#0066CC,80000,950000,620000
+Rajasthan,Bikaner,Deepak Pathak,Independent,IND,#808080,30000,950000,620000
+Gujarat,Ahmedabad East,Hasmukhbhai Patel,Bharatiya Janata Party,BJP,#FF9933,380000,1300000,840000
+Gujarat,Ahmedabad East,Bharat Shah,Indian National Congress,INC,#19AAED,300000,1300000,840000
+Gujarat,Ahmedabad East,Nilesh Kalsariya,Aam Aadmi Party,AAP,#0066CC,120000,1300000,840000
+Gujarat,Ahmedabad East,Ramji Thakor,Independent,IND,#808080,40000,1300000,840000
+Gujarat,Ahmedabad West,Kirit Somaiya,Bharatiya Janata Party,BJP,#FF9933,360000,1250000,810000
+Gujarat,Ahmedabad West,Sharad Patel,Indian National Congress,INC,#19AAED,290000,1250000,810000
+Gujarat,Ahmedabad West,Dinesh Bambhaniya,Aam Aadmi Party,AAP,#0066CC,120000,1250000,810000
+Gujarat,Ahmedabad West,Ishwar Parmar,Independent,IND,#808080,40000,1250000,810000
+Gujarat,Surat,Darshana Jardosh,Bharatiya Janata Party,BJP,#FF9933,420000,1400000,900000
+Gujarat,Surat,Ashok Dhamelia,Indian National Congress,INC,#19AAED,310000,1400000,900000
+Gujarat,Surat,Gopal Italia,Aam Aadmi Party,AAP,#0066CC,130000,1400000,900000
+Gujarat,Surat,Kanjibhai Bhanushali,Independent,IND,#808080,40000,1400000,900000
+Gujarat,Vadodara,Ranjitsinh Bhatt,Bharatiya Janata Party,BJP,#FF9933,340000,1200000,770000
+Gujarat,Vadodara,Prashant Patel,Indian National Congress,INC,#19AAED,280000,1200000,770000
+Gujarat,Vadodara,Isudan Gadhvi,Aam Aadmi Party,AAP,#0066CC,110000,1200000,770000
+Gujarat,Vadodara,Narendra Rawat,Independent,IND,#808080,40000,1200000,770000
+Gujarat,Rajkot,Mohan Kukadiya,Bharatiya Janata Party,BJP,#FF9933,310000,1100000,710000
+Gujarat,Rajkot,Paresh Dhanani,Indian National Congress,INC,#19AAED,260000,1100000,710000
+Gujarat,Rajkot,Dharmik Pandya,Aam Aadmi Party,AAP,#0066CC,100000,1100000,710000
+Gujarat,Rajkot,Bhavesh Solanki,Independent,IND,#808080,40000,1100000,710000
+Bihar,Patna Sahib,Ravi Shankar Prasad,Bharatiya Janata Party,BJP,#FF9933,310000,1150000,740000
+Bihar,Patna Sahib,Meera Kumar,Janata Dal United,JDU,#009900,250000,1150000,740000
+Bihar,Patna Sahib,Tejashwi Kumar,Rashtriya Janata Dal,RJD,#8B0000,140000,1150000,740000
+Bihar,Patna Sahib,Shahnawaz Hussain,Indian National Congress,INC,#19AAED,40000,1150000,740000
+Bihar,Muzaffarpur,Ajay Nishad,Janata Dal United,JDU,#009900,280000,1050000,680000
+Bihar,Muzaffarpur,Rambalak Singh,Rashtriya Janata Dal,RJD,#8B0000,250000,1050000,680000
+Bihar,Muzaffarpur,Suresh Sharma,Bharatiya Janata Party,BJP,#FF9933,120000,1050000,680000
+Bihar,Muzaffarpur,Pradeep Kumar,Indian National Congress,INC,#19AAED,30000,1050000,680000
+Bihar,Gaya,Vijay Kumar Manjhi,Bharatiya Janata Party,BJP,#FF9933,330000,1200000,770000
+Bihar,Gaya,Jitan Ram Manjhi,Rashtriya Janata Dal,RJD,#8B0000,280000,1200000,770000
+Bihar,Gaya,Santosh Kumar,Janata Dal United,JDU,#009900,120000,1200000,770000
+Bihar,Gaya,Rajesh Yadav,Indian National Congress,INC,#19AAED,40000,1200000,770000
+Bihar,Bhagalpur,Ajit Sharma,Rashtriya Janata Dal,RJD,#8B0000,300000,1100000,710000
+Bihar,Bhagalpur,Shailesh Kumar,Bharatiya Janata Party,BJP,#FF9933,270000,1100000,710000
+Bihar,Bhagalpur,Arun Kumar,Janata Dal United,JDU,#009900,110000,1100000,710000
+Bihar,Bhagalpur,Ramesh Verma,Indian National Congress,INC,#19AAED,30000,1100000,710000
+Bihar,Darbhanga,Gopal Jee Thakur,Bharatiya Janata Party,BJP,#FF9933,280000,1000000,650000
+Bihar,Darbhanga,Ramesh Shukla,Janata Dal United,JDU,#009900,230000,1000000,650000
+Bihar,Darbhanga,Lalit Yadav,Rashtriya Janata Dal,RJD,#8B0000,110000,1000000,650000
+Bihar,Darbhanga,Nandini Prasad,Indian National Congress,INC,#19AAED,30000,1000000,650000
+Karnataka,Bangalore North,PC Mohan,Bharatiya Janata Party,BJP,#FF9933,390000,1400000,900000
+Karnataka,Bangalore North,Krishna Byre Gowda,Indian National Congress,INC,#19AAED,330000,1400000,900000
+Karnataka,Bangalore North,Nikhil Kumaraswamy,Janata Dal Secular,JDS,#006400,140000,1400000,900000
+Karnataka,Bangalore North,Lokesh Kumar,Aam Aadmi Party,AAP,#0066CC,40000,1400000,900000
+Karnataka,Bangalore South,Tejasvi Surya,Bharatiya Janata Party,BJP,#FF9933,370000,1350000,870000
+Karnataka,Bangalore South,BK Hariprasad,Indian National Congress,INC,#19AAED,310000,1350000,870000
+Karnataka,Bangalore South,Aditya Thackeray,Janata Dal Secular,JDS,#006400,150000,1350000,870000
+Karnataka,Bangalore South,Raghu Nandan,Aam Aadmi Party,AAP,#0066CC,40000,1350000,870000
+Karnataka,Mysore,Siddaramaiah Reddy,Indian National Congress,INC,#19AAED,310000,1100000,720000
+Karnataka,Mysore,Pratap Simha,Bharatiya Janata Party,BJP,#FF9933,270000,1100000,720000
+Karnataka,Mysore,Nirupama Rao,Janata Dal Secular,JDS,#006400,110000,1100000,720000
+Karnataka,Mysore,Shiva Kumar,Aam Aadmi Party,AAP,#0066CC,30000,1100000,720000
+Karnataka,Hubli,Jagadish Shettar,Bharatiya Janata Party,BJP,#FF9933,290000,1050000,680000
+Karnataka,Hubli,Anjali Nimbalkar,Indian National Congress,INC,#19AAED,260000,1050000,680000
+Karnataka,Hubli,HD Devegowda Jr,Janata Dal Secular,JDS,#006400,100000,1050000,680000
+Karnataka,Hubli,Priya Raj,Aam Aadmi Party,AAP,#0066CC,30000,1050000,680000
+Karnataka,Mangalore,Nalin Kumar Kateel,Bharatiya Janata Party,BJP,#FF9933,280000,1000000,650000
+Karnataka,Mangalore,Mithun Rai,Indian National Congress,INC,#19AAED,250000,1000000,650000
+Karnataka,Mangalore,Dinesh Gowda,Janata Dal Secular,JDS,#006400,90000,1000000,650000
+Karnataka,Mangalore,Sunil Shetty,Aam Aadmi Party,AAP,#0066CC,30000,1000000,650000
+Delhi,New Delhi,Bansuri Swaraj,Bharatiya Janata Party,BJP,#FF9933,320000,1200000,770000
+Delhi,New Delhi,Somnath Bharti,Aam Aadmi Party,AAP,#0066CC,300000,1200000,770000
+Delhi,New Delhi,Ajay Maken,Indian National Congress,INC,#19AAED,110000,1200000,770000
+Delhi,New Delhi,Rajesh Goel,Independent,IND,#808080,40000,1200000,770000
+Delhi,West Delhi,Manoj Tiwari,Aam Aadmi Party,AAP,#0066CC,360000,1300000,840000
+Delhi,West Delhi,Parvesh Verma,Bharatiya Janata Party,BJP,#FF9933,320000,1300000,840000
+Delhi,West Delhi,Mahabal Misra,Indian National Congress,INC,#19AAED,130000,1300000,840000
+Delhi,West Delhi,Rajesh Bhatt,Independent,IND,#808080,30000,1300000,840000
+Delhi,East Delhi,Harsh Malhotra,Bharatiya Janata Party,BJP,#FF9933,350000,1250000,810000
+Delhi,East Delhi,Kuldeep Kumar,Aam Aadmi Party,AAP,#0066CC,310000,1250000,810000
+Delhi,East Delhi,Aparna Beniwal,Indian National Congress,INC,#19AAED,120000,1250000,810000
+Delhi,East Delhi,Sudhir Sahni,Independent,IND,#808080,30000,1250000,810000
+Delhi,North Delhi,Yogendra Chandolia,Bharatiya Janata Party,BJP,#FF9933,300000,1100000,710000
+Delhi,North Delhi,Dilip Pandey,Aam Aadmi Party,AAP,#0066CC,270000,1100000,710000
+Delhi,North Delhi,Dharamveer Singh,Indian National Congress,INC,#19AAED,110000,1100000,710000
+Delhi,North Delhi,Vimal Tiwari,Independent,IND,#808080,30000,1100000,710000
+Delhi,South Delhi,Ramvir Singh Bidhuri,Bharatiya Janata Party,BJP,#FF9933,370000,1350000,870000
+Delhi,South Delhi,Raghav Chadha,Aam Aadmi Party,AAP,#0066CC,330000,1350000,870000
+Delhi,South Delhi,Ramsewak Singh,Indian National Congress,INC,#19AAED,130000,1350000,870000
+Delhi,South Delhi,Ramesh Jain,Independent,IND,#808080,40000,1350000,870000
+Punjab,Amritsar,Gurmeet Singh Hayer,Aam Aadmi Party,AAP,#0066CC,310000,1100000,720000
+Punjab,Amritsar,Bikram Singh Majithia,Shiromani Akali Dal,SAD,#FFD700,250000,1100000,720000
+Punjab,Amritsar,Sanjay Tandon,Bharatiya Janata Party,BJP,#FF9933,120000,1100000,720000
+Punjab,Amritsar,Gurjeet Singh Aujla,Indian National Congress,INC,#19AAED,40000,1100000,720000
+Punjab,Ludhiana,Ashok Parashar,Aam Aadmi Party,AAP,#0066CC,350000,1250000,810000
+Punjab,Ludhiana,Amrinder Singh Warring,Indian National Congress,INC,#19AAED,280000,1250000,810000
+Punjab,Ludhiana,Ravneet Singh Bittu,Bharatiya Janata Party,BJP,#FF9933,140000,1250000,810000
+Punjab,Ludhiana,Daljit Singh Grewal,Shiromani Akali Dal,SAD,#FFD700,40000,1250000,810000
+Punjab,Jalandhar,Sushil Rinku,Aam Aadmi Party,AAP,#0066CC,290000,1050000,680000
+Punjab,Jalandhar,Charanjit Singh Channi,Indian National Congress,INC,#19AAED,250000,1050000,680000
+Punjab,Jalandhar,Inder Iqbal Atwal,Bharatiya Janata Party,BJP,#FF9933,110000,1050000,680000
+Punjab,Jalandhar,Balbir Singh Seechewal,Shiromani Akali Dal,SAD,#FFD700,30000,1050000,680000
+Punjab,Patiala,Preneet Kaur,Indian National Congress,INC,#19AAED,280000,1000000,650000
+Punjab,Patiala,Baljit Kaur,Aam Aadmi Party,AAP,#0066CC,240000,1000000,650000
+Punjab,Patiala,NK Sharma,Bharatiya Janata Party,BJP,#FF9933,90000,1000000,650000
+Punjab,Patiala,Surjit Singh Rakhra,Shiromani Akali Dal,SAD,#FFD700,40000,1000000,650000
+Punjab,Gurdaspur,Dinesh Singh Babbu,Bharatiya Janata Party,BJP,#FF9933,300000,1100000,710000
+Punjab,Gurdaspur,Sukhjinder Singh Randhawa,Aam Aadmi Party,AAP,#0066CC,270000,1100000,710000
+Punjab,Gurdaspur,Sukhwinder Singh Danny,Indian National Congress,INC,#19AAED,110000,1100000,710000
+Punjab,Gurdaspur,Diljit Singh Mann,Shiromani Akali Dal,SAD,#FFD700,30000,1100000,710000
