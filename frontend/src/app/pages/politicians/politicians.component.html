@@ -1,0 +1,78 @@
+<div class="politicians-page">
+  <div class="page-header">
+    <h1 class="page-title">Politicians</h1>
+    <p class="page-subtitle">Search candidate profiles across elections</p>
+  </div>
+
+  <mat-card class="search-card">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search by name</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [formControl]="search" placeholder="e.g. Narendra Modi" />
+    </mat-form-field>
+  </mat-card>
+
+  <div *ngIf="loading" class="center-spinner">
+    <mat-spinner diameter="48" />
+  </div>
+
+  <div *ngIf="!loading">
+    <div class="results-count" *ngIf="totalElements > 0">
+      {{ totalElements | number }} politicians found
+    </div>
+
+    <div class="grid" *ngIf="politicians.length; else empty">
+      <mat-card
+        class="pol-card"
+        *ngFor="let p of politicians"
+        (click)="openProfile(p.name)"
+        tabindex="0"
+        (keyup.enter)="openProfile(p.name)"
+      >
+        <div class="pol-avatar" [style.background]="p.partyColor">
+          {{ p.name.charAt(0).toUpperCase() }}
+        </div>
+        <div class="pol-body">
+          <div class="pol-name">{{ p.name }}</div>
+          <div class="pol-sub">
+            <span class="party-badge" [style.background]="p.partyColor + '22'" [style.color]="p.partyColor">
+              {{ p.partyAbbr }}
+            </span>
+            <span class="pol-loc">{{ p.latestConstituency }}, {{ p.latestState }}</span>
+          </div>
+          <div class="pol-stats">
+            <div class="stat">
+              <span class="stat-val">{{ p.wins }}/{{ p.totalElections }}</span>
+              <span class="stat-lbl">Wins</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">{{ winRate(p) }}</span>
+              <span class="stat-lbl">Win rate</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">{{ p.totalVotes | number }}</span>
+              <span class="stat-lbl">Total votes</span>
+            </div>
+          </div>
+        </div>
+        <mat-icon class="pol-arrow">chevron_right</mat-icon>
+      </mat-card>
+    </div>
+
+    <ng-template #empty>
+      <div class="empty-state">
+        <mat-icon>person_search</mat-icon>
+        <p>No politicians found</p>
+      </div>
+    </ng-template>
+
+    <mat-paginator
+      *ngIf="totalElements > size"
+      [length]="totalElements"
+      [pageSize]="size"
+      [pageIndex]="page"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPage($event)"
+    />
+  </div>
+</div>

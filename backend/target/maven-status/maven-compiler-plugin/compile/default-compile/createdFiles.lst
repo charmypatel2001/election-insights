@@ -3,6 +3,7 @@ com/election/insights/dto/IngestResultDto.class
 com/election/insights/dto/CloseContestDto.class
 com/election/insights/dto/TurnoutDto$TurnoutDtoBuilder.class
 com/election/insights/dto/ElectionSummaryDto.class
+com/election/insights/dto/PoliticianProfileDto.class
 com/election/insights/dto/PartyTallyDto.class
 com/election/insights/dto/LeadingPartyDto.class
 com/election/insights/security/JwtFilter.class
@@ -12,6 +13,7 @@ com/election/insights/model/response/ApiResponse.class
 com/election/insights/model/entity/Constituency.class
 com/election/insights/model/entity/ConstituencyStatus.class
 com/election/insights/service/ElectionQueryService.class
+com/election/insights/dto/PoliticianHistoryEntryDto.class
 com/election/insights/dto/ElectionDto$ElectionDtoBuilder.class
 com/election/insights/dto/IngestResultDto$IngestError.class
 com/election/insights/dto/CloseContestDto$CloseContestDtoBuilder.class
@@ -28,6 +30,7 @@ com/election/insights/controller/ElectionController.class
 com/election/insights/model/entity/Election.class
 com/election/insights/model/entity/Turnout$TurnoutBuilder.class
 com/election/insights/dto/ElectionDto.class
+com/election/insights/dto/PoliticianListItemDto$PoliticianListItemDtoBuilder.class
 com/election/insights/model/entity/AppUser.class
 com/election/insights/dto/PartyDto$PartyDtoBuilder.class
 com/election/insights/model/entity/Candidate.class
@@ -40,6 +43,7 @@ com/election/insights/dto/TurnoutDto.class
 com/election/insights/service/ResultsIngestService.class
 com/election/insights/model/entity/Constituency$ConstituencyBuilder.class
 com/election/insights/dto/StateDto.class
+com/election/insights/dto/PoliticianListItemDto.class
 com/election/insights/repository/PartyRepository.class
 com/election/insights/model/entity/Party$PartyBuilder.class
 com/election/insights/dto/ConstituencyListItemDto.class
@@ -50,12 +54,14 @@ com/election/insights/dto/IngestResultDto$IngestResultDtoBuilder.class
 com/election/insights/dto/PartyDto.class
 com/election/insights/controller/ConstituencyController.class
 com/election/insights/dto/IngestResultDto$IngestError$IngestErrorBuilder.class
+com/election/insights/dto/PoliticianHistoryEntryDto$PoliticianHistoryEntryDtoBuilder.class
 com/election/insights/model/entity/AppUser$AppUserBuilder.class
 com/election/insights/config/RedisConfig.class
 com/election/insights/dto/HeatmapItemDto.class
 com/election/insights/repository/ConstituencyRepository.class
 com/election/insights/model/entity/UserRole.class
 com/election/insights/model/entity/State.class
+com/election/insights/dto/PoliticianProfileDto$PoliticianProfileDtoBuilder.class
 com/election/insights/dto/CandidateResultDto.class
 com/election/insights/security/JwtUtil.class
 com/election/insights/repository/TurnoutRepository.class

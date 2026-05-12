@@ -51,6 +51,19 @@ export interface HeatmapItem {
   winnerColor: string;
   marginPct: number;
 }
+export interface PoliticianHistoryEntry {
+  electionId: number; year: number; electionType: string;
+  constituencyId: number; constituencyName: string; state: string;
+  voteCount: number; winner: boolean; margin: number; voteSharePct: number;
+}
+export interface PoliticianListItem {
+  name: string; partyAbbr: string; partyName: string; partyColor: string;
+  totalElections: number; wins: number; totalVotes: number;
+  latestConstituency: string; latestState: string;
+}
+export interface PoliticianProfile extends PoliticianListItem {
+  history: PoliticianHistoryEntry[];
+}
 export interface IngestResult {
   rowsProcessed: number; partiesCreated: number;
   statesCreated: number; constituenciesCreated: number;
@@ -111,6 +124,16 @@ export class ElectionService {
 
   getHeatmap(electionId = 1): Observable<HeatmapItem[]> {
     return this.http.get<HeatmapItem[]>(`${this.base}/elections/${electionId}/heatmap`);
+  }
+
+  searchPoliticians(params: { q?: string; page?: number; size?: number } = {}): Observable<Page<PoliticianListItem>> {
+    let p = new HttpParams().set('page', params.page ?? 0).set('size', params.size ?? 20);
+    if (params.q) p = p.set('q', params.q);
+    return this.http.get<Page<PoliticianListItem>>(`${this.base}/politicians`, { params: p });
+  }
+
+  getPoliticianProfile(name: string): Observable<PoliticianProfile> {
+    return this.http.get<PoliticianProfile>(`${this.base}/politicians/${encodeURIComponent(name)}`);
   }
 
   uploadResults(file: File, electionId = 1): Observable<IngestResult> {

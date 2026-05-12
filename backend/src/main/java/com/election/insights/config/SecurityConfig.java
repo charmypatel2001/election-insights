@@ -38,7 +38,8 @@ public class SecurityConfig {
                                  "/api-docs/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.GET,
                                  "/api/elections/**", "/api/constituencies/**",
-                                 "/api/states/**", "/api/parties/**").permitAll()
+                                 "/api/states/**", "/api/parties/**",
+                                 "/api/politicians/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().permitAll())
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)

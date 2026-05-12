@@ -17,6 +17,7 @@ export class AppComponent {
     { path: '/constituencies', label: 'Constituencies', icon: 'map' },
     { path: '/insights',       label: 'Insights',       icon: 'insights' },
     { path: '/heatmap',        label: 'Heatmap',        icon: 'grid_view' },
+    { path: '/politicians',    label: 'Politicians',    icon: 'people' },
     { path: '/admin',          label: 'Admin',          icon: 'upload_file' }
   ];
 }

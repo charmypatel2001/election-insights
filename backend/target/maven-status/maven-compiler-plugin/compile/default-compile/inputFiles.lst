@@ -3,6 +3,7 @@
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/service/ElectionQueryService.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/ElectionInsightsApplication.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/dto/ConstituencyResultDto.java
+/home/darsh/election-insights/backend/src/main/java/com/election/insights/dto/PoliticianHistoryEntryDto.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/config/RedisConfig.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/security/JwtUtil.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/model/entity/Candidate.java
@@ -26,7 +27,9 @@
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/repository/ConstituencyRepository.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/model/entity/State.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/dto/CandidateResultDto.java
+/home/darsh/election-insights/backend/src/main/java/com/election/insights/dto/PoliticianProfileDto.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/controller/AdminController.java
+/home/darsh/election-insights/backend/src/main/java/com/election/insights/dto/PoliticianListItemDto.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/security/JwtFilter.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/dto/TurnoutDto.java
 /home/darsh/election-insights/backend/src/main/java/com/election/insights/dto/CloseContestDto.java

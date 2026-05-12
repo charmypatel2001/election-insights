@@ -1,0 +1,132 @@
+<div class="profile-page">
+
+  <div *ngIf="loading" class="center-spinner">
+    <mat-spinner diameter="52" />
+  </div>
+
+  <div *ngIf="error && !loading" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <p>Politician not found.</p>
+    <button mat-stroked-button (click)="back()">Back to Politicians</button>
+  </div>
+
+  <ng-container *ngIf="profile && !loading">
+
+    <!-- Back -->
+    <button mat-button class="back-btn" (click)="back()">
+      <mat-icon>arrow_back</mat-icon> All Politicians
+    </button>
+
+    <!-- Hero card -->
+    <mat-card class="hero-card">
+      <div class="hero-avatar" [style.background]="profile.partyColor">
+        {{ profile.name.charAt(0).toUpperCase() }}
+      </div>
+      <div class="hero-body">
+        <h1 class="hero-name">{{ profile.name }}</h1>
+        <div class="hero-meta">
+          <span class="party-badge"
+            [style.background]="profile.partyColor + '22'"
+            [style.color]="profile.partyColor">
+            {{ profile.partyAbbr }}
+          </span>
+          <span class="meta-sep">·</span>
+          <span class="hero-party-full">{{ profile.partyName }}</span>
+        </div>
+        <div class="hero-loc">
+          <mat-icon class="loc-icon">location_on</mat-icon>
+          {{ profile.latestConstituency }}, {{ profile.latestState }}
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-val">{{ profile.wins }} / {{ profile.totalElections }}</div>
+          <div class="hstat-lbl">Elections Won</div>
+        </div>
+        <div class="hstat divider"></div>
+        <div class="hstat">
+          <div class="hstat-val">{{ winRate() }}</div>
+          <div class="hstat-lbl">Win Rate</div>
+        </div>
+        <div class="hstat divider"></div>
+        <div class="hstat">
+          <div class="hstat-val">{{ profile.totalVotes | number }}</div>
+          <div class="hstat-lbl">Career Votes</div>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Election History -->
+    <mat-card class="history-card">
+      <div class="card-title">Election History</div>
+      <div class="table-wrap">
+        <table mat-table [dataSource]="profile.history" class="history-table">
+
+          <ng-container matColumnDef="year">
+            <th mat-header-cell *matHeaderCellDef>Year</th>
+            <td mat-cell *matCellDef="let r">{{ r.year }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef>Type</th>
+            <td mat-cell *matCellDef="let r">
+              <span class="type-chip">{{ r.electionType }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="constituency">
+            <th mat-header-cell *matHeaderCellDef>Constituency</th>
+            <td mat-cell *matCellDef="let r">
+              <span class="con-link" (click)="goConstituency(r.constituencyId)">
+                {{ r.constituencyName }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="state">
+            <th mat-header-cell *matHeaderCellDef>State</th>
+            <td mat-cell *matCellDef="let r">{{ r.state }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="votes">
+            <th mat-header-cell *matHeaderCellDef>Votes</th>
+            <td mat-cell *matCellDef="let r">{{ r.voteCount | number }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="voteShare">
+            <th mat-header-cell *matHeaderCellDef>Vote Share</th>
+            <td mat-cell *matCellDef="let r">
+              <div class="share-bar-wrap">
+                <div class="share-bar"
+                  [style.width.%]="r.voteSharePct"
+                  [style.background]="profile!.partyColor">
+                </div>
+                <span>{{ r.voteSharePct }}%</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="margin">
+            <th mat-header-cell *matHeaderCellDef>Margin</th>
+            <td mat-cell *matCellDef="let r">{{ r.margin | number }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="result">
+            <th mat-header-cell *matHeaderCellDef>Result</th>
+            <td mat-cell *matCellDef="let r">
+              <span class="result-badge" [class.won]="r.winner" [class.lost]="!r.winner">
+                <mat-icon>{{ r.winner ? 'emoji_events' : 'close' }}</mat-icon>
+                {{ r.winner ? 'Won' : 'Lost' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let r; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </mat-card>
+
+  </ng-container>
+</div>

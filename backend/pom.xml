@@ -114,6 +114,12 @@
       <version>1.10.0</version>
     </dependency>
 
+    <!-- Caffeine in-memory cache (avoids Redis serialization issues with Java records) -->
+    <dependency>
+      <groupId>com.github.ben-manes.caffeine</groupId>
+      <artifactId>caffeine</artifactId>
+    </dependency>
+
     <!-- Springdoc OpenAPI -->
     <dependency>
       <groupId>org.springdoc</groupId>

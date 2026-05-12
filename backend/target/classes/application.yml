@@ -29,9 +29,9 @@ spring:
       timeout: 5000ms
 
   cache:
-    type: redis
-    redis:
-      time-to-live: 30000
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=60s
 
   servlet:
     multipart:

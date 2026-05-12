@@ -23,6 +23,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/heatmap/heatmap.component').then(m => m.HeatmapComponent)
   },
   {
+    path: 'politicians',
+    loadComponent: () => import('./pages/politicians/politicians.component').then(m => m.PoliticiansComponent)
+  },
+  {
+    path: 'politician/:name',
+    loadComponent: () => import('./pages/politician-detail/politician-detail.component').then(m => m.PoliticianDetailComponent)
+  },
+  {
     path: 'admin',
     loadComponent: () => import('./pages/admin/admin.component').then(m => m.AdminComponent)
   },

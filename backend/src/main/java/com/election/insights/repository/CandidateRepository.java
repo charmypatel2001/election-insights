@@ -7,4 +7,6 @@ import java.util.List;
 public interface CandidateRepository extends JpaRepository<Candidate, Long> {
     List<Candidate> findByConstituencyIdAndElectionIdOrderByVoteCountDesc(Long constituencyId, Long electionId);
     List<Candidate> findByElectionId(Long electionId);
+    List<Candidate> findByNameContainingIgnoreCaseOrderByName(String name);
+    List<Candidate> findByNameIgnoreCaseOrderByElectionIdDesc(String name);
 }

@@ -5,7 +5,6 @@ import com.election.insights.model.entity.*;
 import com.election.insights.repository.*;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,7 +34,6 @@ public class ElectionQueryService {
 
     // ---- summary ----
 
-    @Cacheable(value = "nationalSummary", key = "#electionId")
     public ElectionSummaryDto getSummary(Long electionId) {
         requireElection(electionId);
 
@@ -85,7 +83,6 @@ public class ElectionQueryService {
 
     // ---- party tally ----
 
-    @Cacheable(value = "partyStandings", key = "#electionId")
     public List<PartyTallyDto> getPartyTally(Long electionId) {
         requireElection(electionId);
 
@@ -122,7 +119,6 @@ public class ElectionQueryService {
 
     // ---- close contests ----
 
-    @Cacheable(value = "closeContests", key = "#electionId + '-' + #limit")
     public List<CloseContestDto> getCloseContests(Long electionId, int limit) {
         requireElection(electionId);
 
@@ -161,7 +157,6 @@ public class ElectionQueryService {
 
     // ---- turnout ----
 
-    @Cacheable(value = "turnoutData", key = "#electionId")
     public List<TurnoutDto> getTurnout(Long electionId) {
         requireElection(electionId);
 
@@ -191,7 +186,6 @@ public class ElectionQueryService {
 
     // ---- constituency result ----
 
-    @Cacheable(value = "constituencyResults", key = "#constituencyId + '-' + #electionId")
     public ConstituencyResultDto getConstituencyResult(Long constituencyId, Long electionId) {
         Constituency con = constituencyRepo.findById(constituencyId)
                 .orElseThrow(() -> new EntityNotFoundException("Constituency " + constituencyId + " not found"));
@@ -230,7 +224,6 @@ public class ElectionQueryService {
 
     // ---- constituencies list (paginated) ----
 
-    @Cacheable(value = "constituencyList", key = "#electionId + '-' + #state + '-' + #party + '-' + #q + '-' + #page + '-' + #size")
     public Page<ConstituencyListItemDto> listConstituencies(
             Long electionId, String state, String party, String q, int page, int size) {
         requireElection(electionId);
@@ -291,7 +284,6 @@ public class ElectionQueryService {
 
     // ---- heatmap ----
 
-    @Cacheable(value = "heatmapData", key = "#electionId")
     public List<HeatmapItemDto> getHeatmap(Long electionId) {
         requireElection(electionId);
 
@@ -323,6 +315,99 @@ public class ElectionQueryService {
                 .sorted(Comparator.comparing(HeatmapItemDto::state)
                         .thenComparing(HeatmapItemDto::constituencyName))
                 .toList();
+    }
+
+    // ---- politicians ----
+
+    public org.springframework.data.domain.Page<PoliticianListItemDto> searchPoliticians(
+            String q, int page, int size) {
+
+        List<com.election.insights.model.entity.Candidate> raw = (q == null || q.isBlank())
+                ? candidateRepo.findAll()
+                : candidateRepo.findByNameContainingIgnoreCaseOrderByName(q);
+
+        Map<String, List<com.election.insights.model.entity.Candidate>> byName = raw.stream()
+                .collect(Collectors.groupingBy(c -> c.getName().trim().toLowerCase()));
+
+        List<PoliticianListItemDto> items = byName.values().stream()
+                .map(group -> toPoliticianListItem(group))
+                .sorted(Comparator.comparing(PoliticianListItemDto::name))
+                .toList();
+
+        int start = Math.min(page * size, items.size());
+        int end   = Math.min(start + size, items.size());
+        return new org.springframework.data.domain.PageImpl<>(
+                items.subList(start, end),
+                org.springframework.data.domain.PageRequest.of(page, size),
+                items.size());
+    }
+
+    public PoliticianProfileDto getPoliticianProfile(String name) {
+        List<com.election.insights.model.entity.Candidate> records =
+                candidateRepo.findByNameIgnoreCaseOrderByElectionIdDesc(name);
+        if (records.isEmpty())
+            throw new EntityNotFoundException("Politician not found: " + name);
+        return toPoliticianProfile(name, records);
+    }
+
+    private PoliticianListItemDto toPoliticianListItem(
+            List<com.election.insights.model.entity.Candidate> group) {
+        com.election.insights.model.entity.Candidate latest = group.get(0);
+        int wins = (int) group.stream().filter(com.election.insights.model.entity.Candidate::isWinner).count();
+        long total = group.stream().mapToLong(com.election.insights.model.entity.Candidate::getVoteCount).sum();
+        return PoliticianListItemDto.builder()
+                .name(latest.getName())
+                .partyAbbr(latest.getParty().getAbbreviation())
+                .partyName(latest.getParty().getName())
+                .partyColor(latest.getParty().getColorHex())
+                .totalElections(group.size())
+                .wins(wins)
+                .totalVotes(total)
+                .latestConstituency(latest.getConstituency().getName())
+                .latestState(latest.getConstituency().getState().getName())
+                .build();
+    }
+
+    private PoliticianProfileDto toPoliticianProfile(
+            String name, List<com.election.insights.model.entity.Candidate> records) {
+        com.election.insights.model.entity.Candidate latest = records.get(0);
+        int wins = (int) records.stream().filter(com.election.insights.model.entity.Candidate::isWinner).count();
+        long totalVotes = records.stream().mapToLong(com.election.insights.model.entity.Candidate::getVoteCount).sum();
+
+        List<PoliticianHistoryEntryDto> history = records.stream().map(c -> {
+            List<com.election.insights.model.entity.Candidate> allInCon = candidateRepo
+                    .findByConstituencyIdAndElectionIdOrderByVoteCountDesc(
+                            c.getConstituency().getId(), c.getElection().getId());
+            long totalInCon = allInCon.stream()
+                    .mapToLong(com.election.insights.model.entity.Candidate::getVoteCount).sum();
+            double share = totalInCon > 0
+                    ? Math.round(c.getVoteCount() * 10000.0 / totalInCon) / 100.0 : 0.0;
+            return PoliticianHistoryEntryDto.builder()
+                    .electionId(c.getElection().getId())
+                    .year(c.getElection().getYear())
+                    .electionType(c.getElection().getType())
+                    .constituencyId(c.getConstituency().getId())
+                    .constituencyName(c.getConstituency().getName())
+                    .state(c.getConstituency().getState().getName())
+                    .voteCount(c.getVoteCount())
+                    .winner(c.isWinner())
+                    .margin(c.getMargin())
+                    .voteSharePct(share)
+                    .build();
+        }).toList();
+
+        return PoliticianProfileDto.builder()
+                .name(latest.getName())
+                .partyAbbr(latest.getParty().getAbbreviation())
+                .partyName(latest.getParty().getName())
+                .partyColor(latest.getParty().getColorHex())
+                .totalElections(records.size())
+                .wins(wins)
+                .totalVotes(totalVotes)
+                .latestConstituency(latest.getConstituency().getName())
+                .latestState(latest.getConstituency().getState().getName())
+                .history(history)
+                .build();
     }
 
     // ---- helper ----

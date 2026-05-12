@@ -84,6 +84,24 @@ public class ElectionController {
         }
     }
 
+    @GetMapping("/politicians")
+    public ResponseEntity<org.springframework.data.domain.Page<PoliticianListItemDto>> searchPoliticians(
+            @RequestParam(required = false) String q,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(queryService.searchPoliticians(q, page, size));
+    }
+
+    @GetMapping("/politicians/{name}")
+    public ResponseEntity<PoliticianProfileDto> getPoliticianProfile(
+            @PathVariable String name) {
+        try {
+            return ResponseEntity.ok(queryService.getPoliticianProfile(name));
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
     @GetMapping("/states")
     public List<StateDto> listStates() {
         return queryService.listStates();
